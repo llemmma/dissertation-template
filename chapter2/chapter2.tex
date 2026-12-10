@@ -6,7 +6,7 @@ frame conditions and introduce neighborhood semantics.
 
 \section{Frame Conditions}
 
-Properties of the accessibility relation correspond to axiom
+Some properties of the accessibility relation correspond to axiom
 schemas.
 
 \begin{proposition}\label{prop:reflexivity}
@@ -32,7 +32,7 @@ schemas.
 \section{Neighborhood Semantics}
 
 Neighborhood semantics generalize relational semantics by
-replacing $R$ with a set-selection function
+replacing $R$ with a neighborhood function
 \cite{scott1970, pacuit2017}.
 
 \begin{definition}\label{def:nbhd-model}
@@ -55,18 +55,20 @@ replacing $R$ with a set-selection function
 
 \begin{definition}\label{def:supplemented}
   $\fn$ is \textit{supplemented} if $X \in \fn(w)$ and
-  $X \subseteq Y$ imply $Y \in \fn(w)$ for all $w$.
+  $X \subseteq Y \subseteq W$ imply $Y \in \fn(w)$ for all $w$.
 \end{definition}
 
 \begin{lemma}\label{lem:supp-closure}
   Every $\fn$ has a unique smallest supplemented extension
-  $\fn^+$ given by $\fn^+(w) = \set{Y : X \subseteq Y \text{ for
-  some } X \in \fn(w)}$.
+  $\fn^+$, given by
+  \[
+    \fn^+(w) = \set{Y \subseteq W : X \subseteq Y \text{ for some } X \in \fn(w)}.
+  \]
 \end{lemma}
 
 \begin{proof}
   $\fn(w) \subseteq \fn^+(w)$ is immediate.  If $Y \in
-  \fn^+(w)$ and $Y \subseteq Z$, the witnessing $X$ gives
+  \fn^+(w)$ and $Y \subseteq Z \subseteq W$, the witnessing $X$ gives
   $X \subseteq Z$, so $Z \in \fn^+(w)$.  Any supplemented
   extension must contain each such $Y$, giving minimality.
 \end{proof}

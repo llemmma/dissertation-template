@@ -1,21 +1,10 @@
-# Claude Code
-CLAUDE.md
-CLAUDE.local.md
-
-# LaTeX style files
-# philogic.sty is bundled with the template, so keep it tracked; ignore the rest
-# (e.g. a personal french-logic.sty dropped in for local builds).
-*.sty
-!philogic.sty
-*.def
-*.cls
-*.bst
-
 # LaTeX auxiliary files
 *.aux
 *.log
 *.out
 *.toc
+*.lof
+*.lot
 *.bbl
 *.blg
 *.bcf
@@ -32,4 +21,3 @@ CLAUDE.local.md
 *.backup
 *~
 \#*\#
-

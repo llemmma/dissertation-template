@@ -1,4 +1,4 @@
-% chapter1-beamer.tex — a standalone slide deck for Chapter 1.
+% chapter1-beamer.tex---a standalone slide deck for Chapter 1.
 %
 % This demonstrates philogic's `slim` option.  In slim mode philogic loads ONLY
 % the notation (so \nec, \trues, \truthset, \FR, ... are all available), while
@@ -23,13 +23,13 @@
 % In slim mode philogic does not load biblatex (a host class usually owns the
 % bibliography).  beamer doesn't, so we load it here and reuse the shared
 % refs.bib at the project root.
-\usepackage[backend=biber]{biblatex}
+\usepackage[backend=biber,useprefix=true,sortcites=true]{biblatex}
 \addbibresource{../../refs.bib}
 
 \title{Modal Preliminaries}
 \subtitle{Chapter 1}
 \author{Your Name}
-\institute{Your Department \\ University of California, Davis}
+\institute[UC Davis]{Your Department \\ University of California, Davis}
 \date{}
 
 \begin{document}
@@ -71,7 +71,7 @@
   Familiar extensions include $\KT = \K \oplus \tax$ (with \tax{} the schema
   $\nec A \to A$) and \Sfour.
 
-  \begin{theorem}[Completeness]
+  \begin{theorem}[Soundness and completeness]
     \K{} is sound and complete with respect to the class of all Kripke frames
     \parencite[ch.~4]{blackburn2001}.
   \end{theorem}

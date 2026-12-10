@@ -1,4 +1,4 @@
-% chapter2-beamer.tex — a standalone slide deck for Chapter 2.
+% chapter2-beamer.tex---a standalone slide deck for Chapter 2.
 % See chapter1/beamer/chapter1-beamer.tex for the full explanation of the
 % `slim` option and the adapt-don't-\input approach.  Build with
 % `make chapter2-beamer`.
@@ -11,18 +11,18 @@
 
 \usepackage[slim]{philogic}
 
-\usepackage[backend=biber]{biblatex}
+\usepackage[backend=biber,useprefix=true,sortcites=true]{biblatex}
 \addbibresource{../../refs.bib}
 
-% beamer predefines theorem, corollary, definition, example, and proof — but not
+% beamer predefines theorem, corollary, definition, example, and proof---but not
 % proposition.  In slim mode philogic doesn't add it either (the host class is
 % in charge of theorem environments), so define the one we need here:
 \newtheorem{proposition}{Proposition}
 
-\title{Frame Conditions \& Neighbourhood Semantics}
+\title[Frame Conditions \& Neighborhoods]{Frame Conditions \& Neighborhood Semantics}
 \subtitle{Chapter 2}
 \author{Your Name}
-\institute{Your Department \\ University of California, Davis}
+\institute[UC Davis]{Your Department \\ University of California, Davis}
 \date{}
 
 \begin{document}
@@ -30,7 +30,7 @@
 \frame{\titlepage}
 
 \begin{frame}{Frame conditions}
-  Properties of the accessibility relation correspond to modal axioms.
+  Some properties of the accessibility relation correspond to modal axioms.
   \begin{proposition}
     A frame \FR{} validates \tax{} ($\nec A \to A$) if and only if $R$ is
     reflexive.
@@ -39,13 +39,13 @@
   $A \to \nec\poss A$ \parencite[ch.~3]{blackburn2001}.
 \end{frame}
 
-\begin{frame}{Neighbourhood semantics}
-  Generalise relational models by replacing $R$ with a neighbourhood function
+\begin{frame}{Neighborhood semantics}
+  Generalize relational models by replacing $R$ with a neighborhood function
   \parencite{scott1970, pacuit2017}.
   \begin{definition}
-    A \emph{neighbourhood model} $\MN = \oset{W, \fn, V}$ has
+    A \emph{neighborhood model} $\MN = \oset{W, \fn, V}$ has
     $\fn : W \to \power{\power{W}}$, assigning each world a collection of
-    neighbourhoods.  The modal clause:
+    neighborhoods.  The modal clause:
     \[
       \MN,w \trues \nec A
       \quad\text{iff}\quad
@@ -53,8 +53,8 @@
     \]
   \end{definition}
   \begin{block}{Why bother?}
-    Every Kripke frame induces a neighbourhood frame, but not conversely:
-    neighbourhood frames model non-normal logics lacking \kax{} or \nrule{}
+    Every Kripke frame induces a neighborhood frame, but not conversely:
+    neighborhood frames can model non-normal logics lacking \kax{} or \nrule{}
     \parencite{chellas1980}.
   \end{block}
 \end{frame}

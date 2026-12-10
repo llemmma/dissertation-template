@@ -10,7 +10,7 @@
   \ifentrytype{online}
     {}
     {\clearfield{url}}%
-  \clearfield{language}%
+  \clearlist{language}%
   \clearfield{isbn}%
 }
 
@@ -24,26 +24,37 @@
 \title{Your Dissertation Title}
 \author{Your Name}
 
+% The year in which your degree will be conferred, printed on the title page
+% and in the copyright notice.  \the\year is the year of compilation: once you
+% know the conferral year, write it here, e.g. \newcommand{\degreeyear}{2027}.
+\newcommand{\degreeyear}{\the\year}
+
 
 \begin{document}
 
 
 \frontmatter
 
-\begin{titlingpage}
-  \input{./frontmatter/title-page.tex}
-\end{titlingpage}
+%% Title page: page i.  Its text is in frontmatter/title-page.tex.
+\input{./frontmatter/title-page.tex}
+\clearpage
 
-%% Copyright page
+%% Copyright page (optional---delete this block, down to its last line, if
+%% unwanted).  Graduate Studies leaves it unnumbered and out of the page
+%% count, which the lines around the notice arrange.
+\hypersetup{pageanchor=false}
 \thispagestyle{empty}
+\thispdfpagelabel{copyright}
 \vspace*{\fill}
 \begin{center}
-    \copyright \ Your Name, \the\year.  All rights reserved.
+    \copyright \ Your Name, \degreeyear.  All rights reserved.
 \end{center}
 \clearpage
-\stepcounter{page}
+\addtocounter{page}{-1}
+\hypersetup{pageanchor=true}
+%% (end of the copyright page)
 
-%% Dedication (optional — delete this block if unwanted)
+%% Dedication (optional---delete this block if unwanted)
 \thispagestyle{plain}
 \vspace*{\fill}
 \begin{center}
@@ -52,13 +63,18 @@
 \vspace*{\fill}
 \clearpage
 
-\section*{Acknowledgements}
+%% Graduate Studies requires double spacing; the table of contents is set
+%% single spaced, as is conventional.
+\DoubleSpacing
+
+\section*{Acknowledgments}
 \input{./frontmatter/acknowledgments.tex}
 \clearpage
 
 \input{./frontmatter/abstract.tex}
 \clearpage
 
+\SingleSpacing
 \tableofcontents*
 
 
